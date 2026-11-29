@@ -27,9 +27,8 @@ class Iris:
 
         return np.array(features, dtype=np.float32), np.eye(3, dtype=np.float32)[labels]
 
-
     def Iris_data():
-        file_path = pathlib.Path(r"/home/bishmay/AI/data/iris/iris.data")
+        file_path = pathlib.Path(r"/home/bishmay/BLISS/data/Iris/iris.data")
 
         # READ DATASET
         input_data, target = Iris.load_Iris_data(file_path)
@@ -107,7 +106,7 @@ class MNIST:
         return labels
 
     def MNIST_data():
-        file_path = pathlib.Path(r"/home/bishmay/AI/data/MNIST")
+        file_path = pathlib.Path(r"/home/bishmay/BLISS/data/MNIST")
 
         MNIST_data_path = {
             "train_input_path": file_path / "train-images.idx3-ubyte",
