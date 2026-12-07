@@ -9,7 +9,7 @@ network = Network([
     Layer(4, 1, activations.sigmoid, activations.sigmoid_derivative, weight_init="xavier")
 ])
 
-input_data = np.tensor([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]], dtype=np.float32)
+input_data = np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]], dtype=np.float32)
 network.load("XOR_network.npz")
 
 output = network.forward(input_data)
