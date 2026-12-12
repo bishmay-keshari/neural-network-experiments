@@ -3,7 +3,7 @@ import pathlib
 
 from framework_files import activations
 from framework_files.numpy_framework import Layer, Network
-from framework_files.data import ImageData
+from framework_files.datasets import ImageData
 
 network = Network([
     Layer(784, 128, activations.tanh, activations.tanh_derivative, weight_init="xavier"),

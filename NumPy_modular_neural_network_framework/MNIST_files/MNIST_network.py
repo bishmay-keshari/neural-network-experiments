@@ -5,7 +5,7 @@ from framework_files import activations
 from framework_files.numpy_framework import Layer, Network, Early_Stopping, Exponential_Moving_Average
 from framework_files.losses import categorical_cross_entropy, categorical_cross_entropy_derivative
 from framework_files.optimizers import Adam
-from framework_files.data import ImageData
+from framework_files.datasets import ImageData
 
 np.random.seed(0)
 
