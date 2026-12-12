@@ -28,6 +28,7 @@ class TabularData:
 
         return input_data, target, label_map
 
+    @staticmethod
     def prepare_data(file_path):
 
         # READ DATASET
@@ -78,9 +79,10 @@ class TabularData:
 
         return train_data, validation_data, test_data
 
-class MNIST:
+class ImageData:
 
-    def load_mnist_images(file_path):
+    @staticmethod
+    def load_images(file_path):
         with open(file_path, "rb") as file:
             magic_number, number_images, rows, columns = struct.unpack(">IIII", file.read(16))
 
@@ -91,7 +93,8 @@ class MNIST:
 
         return images
 
-    def load_mnist_labels(file_path):
+    @staticmethod
+    def load_labels(file_path):
         with open(file_path, "rb") as file:
             magic_number, number_labels = struct.unpack(">II", file.read(8))
 
@@ -105,10 +108,9 @@ class MNIST:
 
         return labels
 
-    def MNIST_data():
-        file_path = pathlib.Path(r"/home/bishmay/AI/data/MNIST")
-
-        MNIST_data_path = {
+    @staticmethod
+    def prepare_data(file_path):
+        data_path = {
             "train_input_path": file_path / "train-images.idx3-ubyte",
             "train_target_path": file_path / "train-labels.idx1-ubyte",
             "test_input_path": file_path / "t10k-images.idx3-ubyte",
@@ -116,11 +118,11 @@ class MNIST:
         }
 
         # READ DATASET
-        z_train_input = MNIST.load_mnist_images(MNIST_data_path["train_input_path"])
-        z_train_target = MNIST.load_mnist_labels(MNIST_data_path["train_target_path"])
+        z_train_input = ImageData.load_images(data_path["train_input_path"])
+        z_train_target = ImageData.load_labels(data_path["train_target_path"])
 
-        z_test_input = MNIST.load_mnist_images(MNIST_data_path["test_input_path"])
-        z_test_target = MNIST.load_mnist_labels(MNIST_data_path["test_target_path"])
+        z_test_input = ImageData.load_images(data_path["test_input_path"])
+        z_test_target = ImageData.load_labels(data_path["test_target_path"])
 
         # SHUFFLING & SPLITTING
         rng = np.random.default_rng(23)

@@ -14,7 +14,7 @@ network = Network([
 
 file_path = pathlib.Path(r"/home/bishmay/AI/data/Iris/Iris.data")
 
-training_data, validation_data, test_data = TabularData.prepare_data(file_path)
+training_data, validation_data, test_data = TabularData.prepare_data(file_path=file_path)
 test_input, test_target = test_data[0]
 network.load("Iris_network.npz")
 
