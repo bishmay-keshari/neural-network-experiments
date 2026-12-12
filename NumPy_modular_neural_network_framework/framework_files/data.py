@@ -1,7 +1,6 @@
 import numpy as np
 import csv
 import struct
-import pathlib
 
 class TabularData:
     @staticmethod
