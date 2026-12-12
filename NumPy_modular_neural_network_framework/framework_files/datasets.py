@@ -2,12 +2,18 @@ import numpy as np
 import csv
 import struct
 
-class TabularData:
-    @staticmethod
-    def read_data(file_path):
-        features = []
-        raw_labels = []
+class Iris:
 
+    @staticmethod
+    def load_Iris_data(file_path):
+        features = []
+        labels = []
+
+        label_map = {
+            "Iris-setosa": 0,
+            "Iris-versicolor": 1,
+            "Iris-virginica": 2
+        }
         with open(file_path, "r", encoding="utf-8") as file:
             reader = csv.reader(file)
 
@@ -16,11 +22,7 @@ class TabularData:
                     continue
 
                 features.append([float(x) for x in row[:-1]])
-                raw_labels.append(row[-1])
-
-            sorted_labels = sorted(set(raw_labels))
-            label_map = {label: index for index, label in enumerate(sorted_labels)}
-            labels = [label_map[label] for label in raw_labels]
+                labels.append(label_map[row[-1]])
 
             input_data = np.array(features, dtype=np.float32)
             target = np.eye(len(label_map), dtype=np.float32)[labels]
@@ -28,10 +30,10 @@ class TabularData:
         return input_data, target, label_map
 
     @staticmethod
-    def prepare_data(file_path):
+    def Iris_data(file_path):
 
         # READ DATASET
-        input_data, target, label_map = TabularData.read_data(file_path=file_path)
+        input_data, target, label_map = Iris.load_Iris_data(file_path=file_path)
 
         # SPLIT DATASET
         rng = np.random.default_rng(23)
@@ -78,10 +80,10 @@ class TabularData:
 
         return train_data, validation_data, test_data
 
-class ImageData:
+class MNIST:
 
     @staticmethod
-    def load_images(file_path):
+    def load_MNIST_images(file_path):
         with open(file_path, "rb") as file:
             magic_number, number_images, rows, columns = struct.unpack(">IIII", file.read(16))
 
@@ -93,7 +95,7 @@ class ImageData:
         return images
 
     @staticmethod
-    def load_labels(file_path):
+    def load_MNIST_labels(file_path):
         with open(file_path, "rb") as file:
             magic_number, number_labels = struct.unpack(">II", file.read(8))
 
@@ -108,7 +110,7 @@ class ImageData:
         return labels
 
     @staticmethod
-    def prepare_data(file_path):
+    def MNIST_data(file_path):
         data_path = {
             "train_input_path": file_path / "train-images.idx3-ubyte",
             "train_target_path": file_path / "train-labels.idx1-ubyte",
@@ -117,11 +119,11 @@ class ImageData:
         }
 
         # READ DATASET
-        z_train_input = ImageData.load_images(data_path["train_input_path"])
-        z_train_target = ImageData.load_labels(data_path["train_target_path"])
+        z_train_input = MNIST.load_MNIST_images(data_path["train_input_path"])
+        z_train_target = MNIST.load_MNIST_labels(data_path["train_target_path"])
 
-        z_test_input = ImageData.load_images(data_path["test_input_path"])
-        z_test_target = ImageData.load_labels(data_path["test_target_path"])
+        z_test_input = MNIST.load_MNIST_images(data_path["test_input_path"])
+        z_test_target = MNIST.load_MNIST_labels(data_path["test_target_path"])
 
         # SHUFFLING & SPLITTING
         rng = np.random.default_rng(23)

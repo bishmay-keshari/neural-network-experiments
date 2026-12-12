@@ -3,7 +3,7 @@ import pathlib
 
 from framework_files import activations
 from framework_files.numpy_framework import Layer, Network
-from framework_files.datasets import ImageData
+from framework_files.datasets import MNIST
 
 network = Network([
     Layer(784, 128, activations.tanh, activations.tanh_derivative, weight_init="xavier"),
@@ -13,7 +13,7 @@ network = Network([
 ])
 
 file_path = pathlib.Path(r"/home/bishmay/AI/data/MNIST")
-training_data, validation_data, test_data = ImageData.prepare_data(file_path=file_path)
+training_data, validation_data, test_data = MNIST.MNIST_data(file_path=file_path)
 test_input, test_target = test_data[0]
 network.load("MNIST_network.npz")
 
