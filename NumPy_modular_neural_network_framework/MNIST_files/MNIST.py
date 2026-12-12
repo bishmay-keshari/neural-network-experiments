@@ -2,7 +2,7 @@ import numpy as np
 
 from framework_files import activations
 from framework_files.numpy_framework import Layer, Network
-from framework_files.data_preparation import MNIST
+from framework_files.data import MNIST
 
 network = Network([
     Layer(784, 128, activations.tanh, activations.tanh_derivative, weight_init="xavier"),

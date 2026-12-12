@@ -1,8 +1,9 @@
 import numpy as np
+import pathlib
 
 from framework_files import activations
 from framework_files.numpy_framework import Layer, Network
-from framework_files.data_preparation import Iris
+from framework_files.data import TabularData
 
 network = Network([
     Layer(4, 8, activations.tanh, activations.tanh_derivative, weight_init="xavier"),
@@ -11,7 +12,9 @@ network = Network([
     Layer(8, 3, activations.softmax, activations.softmax_derivative, weight_init="xavier")
 ])
 
-training_data, validation_data, test_data = Iris.Iris_data()
+file_path = pathlib.Path(r"/home/bishmay/AI/data/Iris/Iris.data")
+
+training_data, validation_data, test_data = TabularData.prepare_data(file_path)
 test_input, test_target = test_data[0]
 network.load("Iris_network.npz")
 

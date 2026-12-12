@@ -1,20 +1,14 @@
 import numpy as np
-import pathlib
 import csv
 import struct
+import pathlib
 
-class Iris:
-
-    def load_Iris_data(file_path):
-
-        label_map = {
-            "Iris-setosa": 0,
-            "Iris-versicolor": 1,
-            "Iris-virginica": 2,
-            }
-
+class TabularData:
+    @staticmethod
+    def read_data(file_path):
         features = []
-        labels = []
+        raw_labels = []
+
         with open(file_path, "r", encoding="utf-8") as file:
             reader = csv.reader(file)
 
@@ -23,15 +17,21 @@ class Iris:
                     continue
 
                 features.append([float(x) for x in row[:-1]])
-                labels.append(label_map[row[-1]])
+                raw_labels.append(row[-1])
 
-        return np.array(features, dtype=np.float32), np.eye(3, dtype=np.float32)[labels]
+            sorted_labels = sorted(set(raw_labels))
+            label_map = {label: index for index, label in enumerate(sorted_labels)}
+            labels = [label_map[label] for label in raw_labels]
 
-    def Iris_data():
-        file_path = pathlib.Path(r"/home/bishmay/AI/data/Iris/iris.data")
+            input_data = np.array(features, dtype=np.float32)
+            target = np.eye(len(label_map), dtype=np.float32)[labels]
+
+        return input_data, target, label_map
+
+    def prepare_data(file_path):
 
         # READ DATASET
-        input_data, target = Iris.load_Iris_data(file_path)
+        input_data, target, label_map = TabularData.read_data(file_path=file_path)
 
         # SPLIT DATASET
         rng = np.random.default_rng(23)
@@ -42,7 +42,7 @@ class Iris:
 
         target_labels = np.argmax(target, axis=1)
 
-        for class_label in range(3):
+        for class_label in range(len(label_map)):
             
             class_indices = np.where(target_labels == class_label)[0]
             rng.shuffle(class_indices)
