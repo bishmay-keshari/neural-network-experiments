@@ -129,7 +129,7 @@ class MNIST:
         rng = np.random.default_rng(23)
 
         train_indices = rng.permutation(len(z_train_input))
-        test_indices = rng.permutation(len(z_test_target))
+        test_indices = rng.permutation(len(z_test_input))
 
         train_input_indices = z_train_input[train_indices]
         train_target_indices = z_train_target[train_indices]
