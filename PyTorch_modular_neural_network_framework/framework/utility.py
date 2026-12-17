@@ -1,4 +1,5 @@
 import torch
+import os
 import copy
 
 class EarlyStopping():
@@ -26,3 +27,28 @@ class EarlyStopping():
         if self.best_parameters is not None:
             model.load_state_dict(self.best_parameters)
             print("Restored from epoch:", self.best_epoch)
+
+class Checkpoint:
+    def __init__(self, filepath):
+        self.filepath = filepath
+        self.best_loss = float('inf')
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+
+    def __call__(self, model, loss, optimizer, epoch):
+        if loss < self.best_loss:
+            self.best_loss = loss
+            torch.save({
+                "epoch": epoch + 1,
+                "model_state": model.state_dict(),
+                "optimizer_state": optimizer.state_dict(),
+                "loss": self.best_loss
+            }, self.filepath)
+
+def restore(self, model, optimizer):
+    checkpoint = torch.load(self.filepath, map_location=self.device, weights_only=True)
+    model.load_state_dict(checkpoint["model_state"])
+    optimizer.load_state_dict(checkpoint["optimizer_state"])
+
+    return checkpoint

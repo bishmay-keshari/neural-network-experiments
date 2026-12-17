@@ -89,7 +89,7 @@ This is kinda a more advance version of my previous NumPy framework.
 
 "NNs" is the dynamic and declarative network builder and suppourts MLP and CNN architecture.
 "runner" has both training and evaluation class and both are independent to my current MLP and CNN architecture.
-"utility" contains some extra features.
+"utility" contains some extra features like EarlyStopping and Checkpoints.
 
 "datasets" make the dataset suitable for torch tensors but it is dataset specific and currently has Palmer_Penguins and FashionMNIST.
 

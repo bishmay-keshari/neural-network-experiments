@@ -5,7 +5,7 @@ from framework.utility import EarlyStopping
 
 class Trainer():
 
-    def  __init__(self, model, ema_decay=None, patience=None, min_delta=1e-3):
+    def  __init__(self, model, ema_decay=None, patience=None, min_delta=1e-3, checkpoint=None):
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model = model.to(self.device)
         self.ema_decay = ema_decay
@@ -13,6 +13,7 @@ class Trainer():
         self.min_delta = min_delta
         self.train_history = []
         self.val_history = []
+        self.checkpoint = checkpoint
 
         if self.ema_decay is not None:
             self.ema_model = AveragedModel(self.model, multi_avg_fn=get_ema_multi_avg_fn(self.ema_decay))
@@ -56,12 +57,15 @@ class Trainer():
             self.train_history.append(average_loss)
 
             # Validation
-            if self.patience is not None and val_data is not None:
+            if val_data is not None:
 
                 model = self.ema_model if self.ema_decay is not None else self.model
                 evaluator = Evaluator(model)
                 val_loss = evaluator.evaluate(val_data, loss_function=loss_function)
                 self.val_history.append(val_loss)
+
+                if self.checkpoint is not None: 
+                    self.checkpoint(model, val_loss, optimizer, epoch)
 
                 if (epoch + 1) % epoch_print == 0:
                     print("Epoch", epoch + 1, "Loss:", average_loss, "Validation Loss:", val_loss)

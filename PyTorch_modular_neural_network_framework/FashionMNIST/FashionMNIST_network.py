@@ -6,6 +6,7 @@ from pathlib import Path
 
 from framework.NNs import CNN
 from framework.runner import Trainer, Evaluator
+from framework.utility import Checkpoint
 from framework.datasets import FashionMNIST
 
 torch.manual_seed(23)
@@ -20,9 +21,10 @@ eval_data = DataLoader(eval_dataset, batch_size=32, shuffle=False)
 
 # ARCHITECTURE
 raw_model = CNN(architecture=[(1,32,3,1),(32,64,3,1)], architecture_head=[2304,128,10], pooling=[(3,2)] ,weight_init=nn.init.xavier_uniform_, bias_init=nn.init.zeros_, hidden_activation=nn.GELU, output_activation=None, batch_norm=False, dropout=0.0)
+checkpoint = Checkpoint("/home/bishmay/AI/data/checkpoints/FashionMNIST.pt")
 
 # TRAINING
-trainer = Trainer(model=raw_model, ema_decay=0.99, patience=5)
+trainer = Trainer(model=raw_model, ema_decay=0.99, patience=5, checkpoint=checkpoint)
 train_history, val_history = trainer.train(train_data=train_data, epochs=30, epoch_print=1, loss_function=nn.CrossEntropyLoss, optimizer=optim.Adam(raw_model.parameters(), lr=0.001, weight_decay=0.0001),val_data=val_data)
 model = trainer.get_model()
 

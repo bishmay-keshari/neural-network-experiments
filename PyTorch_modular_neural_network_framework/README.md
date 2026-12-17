@@ -137,6 +137,8 @@ Contains additional training utilities:
 - Monitors validation loss.
 - Supports a configurable patience and minimum improvement value.
 - Stores and restores the best network parameters.
+- Tracks the model parameters and optimizer state.
+- Saves the checkpoints which can be help in resume interrupted training
 
 ## message
 Thank you :D
