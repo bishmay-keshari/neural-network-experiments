@@ -138,5 +138,5 @@ Contains additional training utilities:
 - Supports a configurable patience and minimum improvement value.
 - Stores and restores the best network parameters.
 
-### message
+## message
 Thank you :D
