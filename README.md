@@ -3,7 +3,7 @@ These are my early projects about neural network. This is basically meant for un
  
 
 NO AI WAS USED TO BUILD MY PROJECTS.
-
+NO AI GENERATED CONTENT.
 
 Check Below For more information.
 
