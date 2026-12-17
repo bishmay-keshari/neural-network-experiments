@@ -70,6 +70,6 @@ class Checkpoint:
         optimizer.load_state_dict(checkpoint["optimizer_state"])
 
         if ema_model is not None and checkpoint.get("ema_state") is not None:
-            ema_model.load_state_dict(checkpoint["ema_model"])
+            ema_model.load_state_dict(checkpoint["ema_state"])
         
         return checkpoint
