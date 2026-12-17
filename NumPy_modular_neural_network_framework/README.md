@@ -1,10 +1,6 @@
-# Modular_Neural_Network_Framework-Scratch
-
-This repository contains my experiments in building a modular neural network framework from scratch using Python and NumPy.
+# NumPy_Modular_Neural_Network_Framework
 
 The framework is built using NumPy and implements the fundamental operations involved in neural network.
-
-The project also explores how the same framework can be used to solve different problems, from simple logical operations to multiclass classification and handwritten digit recognition.
 
 ## Requirements
 
@@ -19,7 +15,7 @@ python3 -m pip install numpy
 Navigate to the project directory:
 
 ```bash
-cd neural-network-experiments/modular_neural_network_framework
+cd neural-network-experiments/NumPy_modular_neural_network_framework
 ```
 
 Install it in editor mode:
@@ -37,14 +33,17 @@ They can be executed from the project root using the terminal:
 
 ```bash
 python -m XOR_files.XOR_network
+python -m XOR_files.XOR
 ```
 
 ```bash
 python -m Iris_files.Iris_network
+python -m Iris_files.Iris
 ```
 
 ```bash
 python -m MNIST_files.MNIST_network
+python -m MNIST_files.MNIST
 ```
 
 ## Datasets
@@ -64,7 +63,7 @@ t10k-labels.idx1-ubyte
 
 The datasets are not included in this repository and must be obtained separately.
 
-Dataset paths in `data_preparation.py` currently need to be configured according to the local directory structure.
+Dataset paths in `datasets.py` currently need to be configured according to the local directory structure.
 
 ## Experiments
 
@@ -150,37 +149,5 @@ Contains different optimization algorithms:
 - SGD with Momentum
 - Adam
 
-## Project Structure
-
-The project is organized into separate folders to keep the framework and individual experiments independent.
-
-```text
-modular_neural_framework-scratch/
-│
-├── pyproject.toml
-│
-├── framework_files/
-│   ├── __init__.py
-│   ├── numpy_framework.py
-│   ├── activations.py
-│   ├── losses.py
-│   ├── optimizers.py
-│   └── data_preparation.py
-│
-├── XOR_files/
-│   ├── __init__.py
-│   ├── XOR_network.py
-│   └── test_XOR.py
-│
-├── iris_files/
-│   ├── __init__.py
-│   ├── iris_network.py
-│   └── test_iris.py
-│
-└── MNIST_files/
-    ├── __init__.py
-    ├── MNIST_network.py
-    └── test_MNIST.py
-```
-
+### message
 Thank you :D

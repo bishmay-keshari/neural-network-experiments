@@ -49,7 +49,7 @@ model = model.to(device)
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 loss_function = nn.MSELoss()
 
-for epoch in range(1000):
+for epoch in range(500):
     model.train()
 
     total_loss = 0.0
@@ -86,3 +86,6 @@ with torch.no_grad():
 
     test_loss = total_loss / len(test_data)
     print("Test Loss:", test_loss)
+
+torch.save(model.state_dict(), "Tensor_model_parameters.pt")
+print("Model Saved!")

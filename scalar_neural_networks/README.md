@@ -1,11 +1,7 @@
 
 # Neural Networks from Scratch — Scalar Experiments
- 
-This repository contains three of my early experiments in building neural networks from scratch using Python and scalar mathematics.
 
-The goal of these projects is to understand how neurons, weights, biases, forward propagation, loss calculation, gradients, and learning work internally, without relying on machine learning frameworks.
-
-These are learning experiments built out of curiosity and a desire to understand the mathematics behind neural networks.
+This project uses pure python with zero dependencies to build neural networks.
 
 ## Requirements
 python
@@ -75,4 +71,5 @@ This experiment introduced me to activation functions and the role of the chain 
 
 NOTE - The experiments generate training data and initialize parameters within their scripts. Results may vary between runs when random initialization or random training data are used.
 
+## message
 Thank you :D

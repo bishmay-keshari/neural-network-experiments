@@ -1,11 +1,7 @@
 
 # Neural Networks with NumPy — Matrix Experiments
 
-This repository contains my experiments in implementing neurons and neural networks from scratch using Python and NumPy.
-
-These projects build upon my earlier scalar implementations and explore how neural-network computations can be expressed using arrays, matrices, and vectorized mathematical operations.
-
-The goal is to understand how neural networks work internally, including forward propagation, loss calculation, gradient computation, and parameter updates, without relying on a machine-learning framework.
+These projects build upon my earlier scalar implementations and uses arrays, matrices, and vectorized mathematical operations to build networks.
 
 ## Requirements
 
@@ -99,4 +95,5 @@ This is an experiment about how multiple hidden layers can be connected and trai
 
 NOTE - The experiments generate training data and initialize parameters within their scripts. Results may vary between runs when random initialization or random training data are used.
 
+## message
 Thnak you :D
