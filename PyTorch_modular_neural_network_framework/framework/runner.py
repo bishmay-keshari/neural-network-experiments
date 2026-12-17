@@ -65,19 +65,23 @@ class Trainer():
                 self.val_history.append(val_loss)
 
                 if self.checkpoint is not None: 
-                    self.checkpoint(model, val_loss, optimizer, epoch)
+                    self.checkpoint(model=self.model, loss=val_loss, optimizer=optimizer, epoch=epoch, ema_model=self.ema_model)
 
                 if (epoch + 1) % epoch_print == 0:
                     print("Epoch", epoch + 1, "Loss:", average_loss, "Validation Loss:", val_loss)
 
-                if early_stopping(val_loss, model, epoch):
-                    print("Early stopping at epoch:", epoch + 1)
-                    early_stopping.restore_best_parameters(model)
-                    break
+                if self.patience is not None:
+                    if early_stopping(val_loss, model, epoch):
+                        print("Early stopping at epoch:", epoch + 1)
+                        early_stopping.restore_best_parameters(model)
+                        break
 
             else:
                 if (epoch + 1) % epoch_print == 0:
                     print("Epoch", epoch + 1, "Loss:", average_loss)
+
+                if self.checkpoint is not None: 
+                    self.checkpoint(model=self.model, loss=average_loss, optimizer=optimizer, epoch=epoch, ema_model=self.ema_model)
 
         return self.train_history, self.val_history
 

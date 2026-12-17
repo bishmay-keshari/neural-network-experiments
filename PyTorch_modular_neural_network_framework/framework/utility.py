@@ -29,26 +29,47 @@ class EarlyStopping():
             print("Restored from epoch:", self.best_epoch)
 
 class Checkpoint:
-    def __init__(self, filepath):
-        self.filepath = filepath
-        self.best_loss = float('inf')
+    def __init__(self, filepath, mode="low"):
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.filepath = filepath
+        self.mode = mode
 
-        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+        if self.mode == "low":
+            self.best_loss = float('+inf')
+        elif self.mode == "high":
+            self.best_loss = float('-inf')
+        else:
+            raise ValueError("mode must be 'low' or 'high' ")
 
-    def __call__(self, model, loss, optimizer, epoch):
-        if loss < self.best_loss:
+        dict = os.path.dirname(filepath)
+        if dict:
+            os.makedirs(dict, exist_ok=True)
+
+    def __call__(self, model, loss, optimizer, epoch, ema_model=None):
+        improved = False
+
+        if self.mode == "low" and loss < self.best_loss:
             self.best_loss = loss
+            improved = True
+        elif self.mode == "high" and loss > self.best_loss:
+            self.best_loss = loss
+            improved = True
+
+        if improved:
             torch.save({
                 "epoch": epoch + 1,
                 "model_state": model.state_dict(),
                 "optimizer_state": optimizer.state_dict(),
-                "loss": self.best_loss
+                "loss": self.best_loss,
+                "ema_state": ema_model.state_dict() if ema_model is not None else None
             }, self.filepath)
 
-def restore(self, model, optimizer):
-    checkpoint = torch.load(self.filepath, map_location=self.device, weights_only=True)
-    model.load_state_dict(checkpoint["model_state"])
-    optimizer.load_state_dict(checkpoint["optimizer_state"])
+    def restore(self, model, optimizer, ema_model=None):
+        checkpoint = torch.load(self.filepath, map_location=self.device, weights_only=True)
+        model.load_state_dict(checkpoint["model_state"])
+        optimizer.load_state_dict(checkpoint["optimizer_state"])
 
-    return checkpoint
+        if ema_model is not None and checkpoint.get("ema_state") is not None:
+            ema_model.load_state_dict(checkpoint["ema_model"])
+        
+        return checkpoint
