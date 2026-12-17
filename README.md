@@ -14,9 +14,9 @@ Clone the repository:
 git clone https://github.com/bishmay-keshari/neural-network-experiments.git
 ```
 
-## Projects
+# Projects
 
-### Scalar_Neural_Network
+## Scalar_Neural_Network
 
 This is based on building neural networks without any dependencies, in pure python.
 It has currently 3 individual experiments.
@@ -30,7 +30,7 @@ It has currently 3 individual experiments.
 
 For more details check out the README file in scalar_neural_network.
 
-### Matrix_Neural_Network
+## Matrix_Neural_Network
 
 This is based on building neural networks using matrices with NumPy only.
 It has currently 4 individual experiments.
@@ -46,7 +46,7 @@ It has currently 4 individual experiments.
 
 For more details check out the README file in matrix_neural_network.
 
-### NumPy_Modular_Neural_Network_Framework
+## NumPy_Modular_Neural_Network_Framework
 
 This is a reusable modular neural network built upon NumPy only.
 Unlike previous files which are individual this is system of files working together.
@@ -70,7 +70,7 @@ And also I built XOR network, Iris network, MNIST network based on this framewor
 
 You can get more information on the README file in NumPy_modular_neural_network_framework.
 
-### Tensor_Neural_Network
+## Tensor_Neural_Network
 
 This is based on building neural networks using tensors with PyTorch only.
 
@@ -80,7 +80,7 @@ It has only one small experiments.
 
 For more details check out the README file in tensor_neural_network.
 
-### PyTorch_Modular_Neural_Network_Framework
+## PyTorch_Modular_Neural_Network_Framework
 
 This is a modular reusable network built entirly upon PyTorch.
 This is kinda a more advance version of my previous NumPy framework.
@@ -97,3 +97,6 @@ And I also built XNOR network, Palmer Penguins network, FashionMNIST using this 
 
 
 You can get more information on the README file in the PyTorch_modular_neural_network_framework.
+
+## message
+Thank you:D
