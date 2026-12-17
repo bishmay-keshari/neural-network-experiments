@@ -41,8 +41,8 @@ class Checkpoint:
         else:
             raise ValueError("mode must be 'low' or 'high' ")
 
-        dict = os.path.dirname(filepath)
-        if dict:
+        directory = os.path.dirname(filepath)
+        if directory:
             os.makedirs(dict, exist_ok=True)
 
     def __call__(self, model, loss, optimizer, epoch, ema_model=None):
