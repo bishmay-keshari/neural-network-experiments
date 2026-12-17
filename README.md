@@ -27,7 +27,8 @@ It has currently 3 individual experiments.
 
 `neural_network_non-linear_scalar.py` are multiple neurons working together with Leaky ReLU action function.
 
-for more details check out the README file in scalar_neural_network.
+
+For more details check out the README file in scalar_neural_network.
 
 ### Matrix_Neural_Network
 
@@ -42,7 +43,8 @@ It has currently 4 individual experiments.
 
 `multi_layer_neural_network.py` has multiple hidden layers built on NumPy only.
 
-for more details check out the README file in matrix_neural_network.
+
+For more details check out the README file in matrix_neural_network.
 
 ### NumPy_Modular_Neural_Network_Framework
 
@@ -64,6 +66,8 @@ The Network class can also save and load trained parameters.
 "datasets" makes the dataset suitable for NumPy matrices reading the iris.data file with python inbuilt CSV or reading MNIST raw idx binary format with struct, and then shuffle them and split the data, then do normalization in NumPy only.
 
 And also I built XOR network, Iris network, MNIST network based on this framework.
+
+
 You can get more information on the README file in NumPy_modular_neural_network_framework.
 
 ### Tensor_Neural_Network
@@ -74,7 +78,7 @@ It has only one small experiments.
 
 `neural_network_tensor.py` is network to understand the basics of torch & tensors.
 
-for more details check out the README file in tensor_neural_network.
+For more details check out the README file in tensor_neural_network.
 
 ### PyTorch_Modular_Neural_Network_Framework
 
@@ -90,4 +94,6 @@ This is kinda a more advance version of my previous NumPy framework.
 "datasets" make the dataset suitable for torch tensors but it is dataset specific and currently has Palmer_Penguins and FashionMNIST.
 
 And I also built XNOR network, Palmer Penguins network, FashionMNIST using this framework.
+
+
 You can get more information on the README file in the PyTorch_modular_neural_network_framework.
