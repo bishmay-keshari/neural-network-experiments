@@ -43,7 +43,7 @@ class Checkpoint:
 
         directory = os.path.dirname(filepath)
         if directory:
-            os.makedirs(dict, exist_ok=True)
+            os.makedirs(directory, exist_ok=True)
 
     def __call__(self, model, loss, optimizer, epoch, ema_model=None):
         improved = False

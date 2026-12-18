@@ -21,7 +21,7 @@ eval_data = DataLoader(eval_dataset, batch_size=32, shuffle=False)
 
 # ARCHITECTURE
 raw_model = CNN(architecture=[(1,32,3,1),(32,64,3,1)], architecture_head=[2304,128,10], pooling=[(3,2)] ,weight_init=nn.init.xavier_uniform_, bias_init=nn.init.zeros_, hidden_activation=nn.GELU, output_activation=None, batch_norm=False, dropout=0.0)
-checkpoint = Checkpoint("/home/bishmay/AI/data/checkpoints/FashionMNIST.pt")
+checkpoint = Checkpoint("/home/bishmay/AI/experiments/checkpoints/FashionMNIST.pt")
 
 # TRAINING
 trainer = Trainer(model=raw_model, ema_decay=0.99, patience=5, checkpoint=checkpoint)
