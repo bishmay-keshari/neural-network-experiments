@@ -12,7 +12,7 @@ from framework.datasets import Palmer_Penguins
 torch.manual_seed(0)
 
 # DATASET
-file_path = Path(r"/home/bishmay/AI/data/Palmer_Penguins/penguins.csv")
+file_path = Path(r"data/Palmer_Penguins/penguins.csv")
 train_dataset, val_dataset, eval_dataset = Palmer_Penguins.Palmer_Penguins_data(file_path=file_path)
 
 train_data = DataLoader(train_dataset, batch_size=16, shuffle=True)

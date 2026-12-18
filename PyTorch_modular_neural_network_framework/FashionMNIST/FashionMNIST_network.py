@@ -12,7 +12,7 @@ from framework.datasets import FashionMNIST
 torch.manual_seed(23)
 
 # DATASET
-file_path = Path(r"/home/bishmay/AI/data/FashionMNIST")
+file_path = Path(r"data/FashionMNIST")
 train_dataset, val_dataset, eval_dataset = FashionMNIST.FashionMNIST_data(file_path=file_path)
 
 train_data = DataLoader(train_dataset, batch_size=32, shuffle=True)

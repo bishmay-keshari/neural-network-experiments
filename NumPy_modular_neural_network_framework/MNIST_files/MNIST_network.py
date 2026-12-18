@@ -18,7 +18,7 @@ network = Network([
 ])
 
 # DATASET
-file_path = pathlib.Path(r"/home/bishmay/AI/data/MNIST")
+file_path = pathlib.Path(r"data/MNIST")
 training_data, validation_data, test_data = MNIST.MNIST_data(file_path=file_path)
 
 train_input, train_target = training_data[0]

@@ -12,7 +12,7 @@ network = Network([
     Layer(32, 10, activations.softmax, activations.softmax_derivative, weight_init="xavier")
 ])
 
-file_path = pathlib.Path(r"/home/bishmay/AI/data/MNIST")
+file_path = pathlib.Path(r"data/MNIST")
 training_data, validation_data, test_data = MNIST.MNIST_data(file_path=file_path)
 test_input, test_target = test_data[0]
 network.load("MNIST_network.npz")
